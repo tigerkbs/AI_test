@@ -1,0 +1,97 @@
+{
+ "source": "원본(legacy-start · .venv) 테스트 DB, load_initial_data 직후. GET /api/v2/pages/?fields=*&id=<id>",
+ "responses": {
+  "/api/v2/pages/?fields=*&id=60": {
+   "meta": {
+    "total_count": 1
+   },
+   "items": [
+    {
+     "id": 60,
+     "meta": {
+      "type": "base.HomePage",
+      "detail_url": "http://127.0.0.1:8000/api/v2/pages/60/",
+      "html_url": "http://127.0.0.1:8000/",
+      "slug": "home",
+      "show_in_menus": false,
+      "seo_title": "Home",
+      "search_description": "",
+      "first_published_at": "2019-02-10T16:24:31.388000Z",
+      "alias_of": null,
+      "locale": "en"
+     },
+     "title": "Welcome to the Wagtail Bakery!"
+    }
+   ]
+  },
+  "/api/v2/pages/?fields=*&id=39": {
+   "meta": {
+    "total_count": 1
+   },
+   "items": [
+    {
+     "id": 39,
+     "meta": {
+      "type": "breads.BreadPage",
+      "detail_url": "http://127.0.0.1:8000/api/v2/pages/39/",
+      "html_url": "http://127.0.0.1:8000/breads/bagel/",
+      "slug": "bagel",
+      "show_in_menus": false,
+      "seo_title": "",
+      "search_description": "",
+      "first_published_at": "2019-02-10T13:00:22.127000Z",
+      "alias_of": null,
+      "locale": "en"
+     },
+     "title": "Bagel"
+    }
+   ]
+  },
+  "/api/v2/pages/?fields=*&id=65": {
+   "meta": {
+    "total_count": 1
+   },
+   "items": [
+    {
+     "id": 65,
+     "meta": {
+      "type": "locations.LocationPage",
+      "detail_url": "http://127.0.0.1:8000/api/v2/pages/65/",
+      "html_url": "http://127.0.0.1:8000/locations/reykjavik/",
+      "slug": "reykjavik",
+      "show_in_menus": false,
+      "seo_title": "",
+      "search_description": "",
+      "first_published_at": "2019-02-11T23:10:22.386000Z",
+      "alias_of": null,
+      "locale": "en"
+     },
+     "title": "Reykjavik"
+    }
+   ]
+  },
+  "/api/v2/pages/?fields=*&id=62": {
+   "meta": {
+    "total_count": 1
+   },
+   "items": [
+    {
+     "id": 62,
+     "meta": {
+      "type": "blog.BlogPage",
+      "detail_url": "http://127.0.0.1:8000/api/v2/pages/62/",
+      "html_url": "http://127.0.0.1:8000/blog/wild-yeast/",
+      "slug": "wild-yeast",
+      "show_in_menus": false,
+      "seo_title": "",
+      "search_description": "",
+      "first_published_at": "2019-02-10T16:26:58.040000Z",
+      "alias_of": null,
+      "locale": "en"
+     },
+     "title": "Tracking Wild Yeast"
+    }
+   ]
+  }
+ }
+}
