@@ -58,12 +58,24 @@ class ApiTests(BakeryTestCase):
         """K24 fields=* 로 부르면 같은 항목만 온다(HomePage · BreadPage · LocationPage · BlogPage).
 
         원본 특이: 빵 원산지 · 매장 영업시간 같은 필드는 API에 없다.
+
+        목록 주소는 type= 이 없으면 Page 공통 필드만 고르므로(break-check K24),
+        상세 주소와 type= 을 준 목록 주소로도 불러 페이지 종류별 필드가 없는지 본다.
         """
         expected = load_expected('k24_api_fields_all.json')['responses']
         self.assertEqual(len(expected), 4)
         for url, body in expected.items():
             with self.subTest(url=url):
                 self.assertEqual(self.get_json(url), body)
+
+            item = body['items'][0]
+            page_id, page_type = item['id'], item['meta']['type']
+            detail = PAGES + f'{page_id}/'
+            typed = PAGES + f'?type={page_type}&fields=*&id={page_id}'
+            with self.subTest(url=detail):
+                self.assertEqual(set(self.get_json(detail)), LIST_ITEM_KEYS)
+            with self.subTest(url=typed):
+                self.assertEqual(set(self.get_json(typed)['items'][0]), LIST_ITEM_KEYS)
 
     def test_k25_images_endpoint(self):
         """K25 /api/v2/images/ 를 부르면 그림 목록이 온다."""
