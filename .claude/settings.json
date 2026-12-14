@@ -34,8 +34,6 @@
       "Bash(*tests\\expected*)",
       "PowerShell(*tests/expected*)",
       "PowerShell(*tests\\expected*)",
-      "Bash(git commit*)",
-      "PowerShell(git commit*)",
       "Bash(git tag *)",
       "PowerShell(git tag *)",
       "Bash(git push*)",
