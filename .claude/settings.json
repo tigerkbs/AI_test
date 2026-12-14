@@ -1,0 +1,59 @@
+{
+  "language": "korean",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(git status*)",
+      "PowerShell(git status*)",
+      "Bash(git diff*)",
+      "PowerShell(git diff*)",
+      "Bash(git log*)",
+      "PowerShell(git log*)",
+      "Bash(git show*)",
+      "PowerShell(git show*)",
+      "Bash(git grep*)",
+      "PowerShell(git grep*)",
+      "Bash(git ls-files*)",
+      "PowerShell(git ls-files*)",
+      "Bash(git tag)",
+      "PowerShell(git tag)",
+      "Edit(notes/**)"
+    ],
+    "ask": [
+      "Edit(requirements/**)",
+      "Edit(requirements.txt)",
+      "Edit(runtime.txt)",
+      "Edit(.claude/**)",
+      "Edit(CLAUDE.md)",
+      "Edit(harness/**)"
+    ],
+    "deny": [
+      "Edit(tests/expected/**)",
+      "Edit(.venv/**)",
+      "Bash(*tests/expected*)",
+      "Bash(*tests\\expected*)",
+      "PowerShell(*tests/expected*)",
+      "PowerShell(*tests\\expected*)",
+      "Bash(git commit*)",
+      "PowerShell(git commit*)",
+      "Bash(git tag *)",
+      "PowerShell(git tag *)",
+      "Bash(git push*)",
+      "PowerShell(git push*)",
+      "Bash(git reset --hard*)",
+      "PowerShell(git reset --hard*)",
+      "Bash(git clean*)",
+      "PowerShell(git clean*)",
+      "Bash(git restore .)",
+      "PowerShell(git restore .)",
+      "Bash(git restore -- .)",
+      "PowerShell(git restore -- .)",
+      "Bash(git checkout .)",
+      "PowerShell(git checkout .)",
+      "Bash(git checkout -- .)",
+      "PowerShell(git checkout -- .)",
+      "Bash(git stash*)",
+      "PowerShell(git stash*)"
+    ]
+  }
+}
