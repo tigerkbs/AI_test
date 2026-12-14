@@ -22,3 +22,48 @@
 | 참고 | `catalog/pricing.py` | 새 파일이 아직 git에 추가되지 않았다(`??`). 커밋 때 빠뜨리면 `shop_views.py` 등이 import에 실패한다. | 커밋할 때 `catalog/pricing.py`를 포함한다. |
 | 참고 | `catalog/pricing.py:15-16` | `MEMBER_DISCOUNT_RATES[tier]`는 등급이 `basic`·`gold`가 아니면 KeyError가 난다. 이 동작은 베이스라인 목록·상세 코드에도 있었다. 장바구니·주문과 `context_processors`는 이제 같은 경로를 타서 노출이 약간 넓어졌다. | 세션 등급 값은 `member_tier` 뷰(`TIERS`)가 걸러 주므로 지금은 문제없다. 필요하면 `.get(tier, 0)`를 쓴다(제약 범위 확인 필요). |
 | 참고 | `harness/results/2/measure-after.json` | after 측정이 `baseline-2-dirty` 상태에서 이뤄졌다. 비교는 유효하다는 알림이 떴다. | 커밋한 뒤 after만 다시 측정하면 기록이 깔끔하다. |
+
+---
+
+# 문제 2 두 번째 리뷰 (requesting-code-review 절차, 범위 baseline-2..fixed-2 = aee16fc..00e90eb)
+
+**1. 결론: 예 (병합해도 된다).** 필수 수정은 없고, 참고 2건만 있다.
+
+## 점검 표
+
+| 구분 | 항목 | 결과 | 근거 |
+|---|---|---|---|
+| 범위 | 바뀐 앱 파일이 「바꿀 파일」 안에만 있는가 | 통과 | `git diff --stat aee16fc 00e90eb`: `catalog/pricing.py`(새 파일) · `shop_views.py` · `templatetags/member.py` · `context_processors.py` · `templates/partials/header_extra.html`. 나머지는 `notes/review-2.md`뿐이다 |
+| 범위 | 테스트 · 검증 도구 · seed · diagnostics · `bakery/settings.py`가 그대로인가 | 통과 | `git diff --stat aee16fc 00e90eb -- harness catalog/tests reservations`가 빈 출력이다. `bakery/settings.py`와 `bakery/diagnostics.py`도 stat에 없다 |
+| 기능 | P1: 일반 등급 정가 | 통과 | `catalog/pricing.py:16-17` `if not rate: return price`. 할인율 0이면 끝자리를 버리지 않는다. 설정은 `{"basic": 0, "gold": 10}`(`bakery/settings.py:69`)이다 |
+| 기능 | P2: 골드 회원가 | 통과 | `catalog/pricing.py:18-19`는 `price*(100-rate)//100` 뒤 `-% 10`이다. 정수 연산이라 부동소수 오차가 없다. 4,350 → 3,910, 5,000 → 4,500, 2,990 → 2,690이다. 15%이면 4,350 → 3,697 → 3,690이다. 끝자리 0인 정가는 그대로 처리되고, 아주 작은 정가(예: 5원)는 0원이 되며 규칙상 맞다 |
+| 기능 | 이전 버그 제거 | 통과 | 장바구니의 `Decimal(price*0.9).quantize(1E1, ROUND_HALF_UP)`(반올림, 부동소수)와 주문의 `int(price*0.9)//10*10`이 사라졌다. 다섯 화면(목록 필터 · 상세 · 장바구니 · 주문)이 모두 `pricing.unit_price`를 부른다 |
+| 기능 | P3: 줄 금액 · 합계 | 통과 | `shop_views.py`의 `line_total = unit_price * quantity`와 합계 계산은 그대로다 |
+| 기능 | P4: 배너 할인율 | 통과 | `header_extra.html`이 `{{ member_discount_rate }}`를 쓰고, `context_processors.py`가 `pricing.discount_rate(tier)`로 넘긴다. 배너 문구 형식은 그대로다 |
+| 요청 | 제약 1: 설정 한 곳에서만 읽기 | 통과 | `grep MEMBER_DISCOUNT_RATES`로 앱 코드에서 읽는 곳은 `catalog/pricing.py:11` 하나다. `shop_views.py`와 `templatetags/member.py`의 `settings` import도 제거됐다 |
+| 요청 | 제약 2: 화면 코드에 숫자 · 끝자리 규칙 없음 | 통과 | 뷰 · 필터 · 템플릿에 `0.9` · `10%` · `% 10`이 남아 있지 않다 |
+| 요청 | 제약 4: 표시 형식 · 화면 구성 | 통과 | 템플릿 변경은 배너 한 줄의 숫자 자리뿐이다 |
+| 요청 | 제약 3: 설정값 | 통과 | `bakery/settings.py`는 바뀌지 않았다 |
+| 기능 | 등급 선택 · 장바구니 개수 · 목록 화면 | 통과 | `set_tier`와 `cart_count`는 변경이 없다. 목록은 같은 `member_price` 필터가 호출 경로만 바뀌었다. 상품 목록의 쿼리 구조는 변경이 없다 |
+| 코드 품질 | import · 미사용 코드 | 통과 | `Decimal`, `ROUND_HALF_UP`, `settings` import가 함께 정리됐다. 새 import는 모두 사용된다 |
+| 테스트 | `check.py 2` 직접 실행 | 통과 | `[회귀 테스트] 7개 중 7개 통과`, `[재현 테스트] 3개 중 3개 통과`, `[그 밖의 테스트] test_2_ids.py ? 3개 중 3개 통과`, `[영향 범위] 바꿀 코드 7곳 → 영향을 받는 기능 10개 · 그중 테스트가 없는 기능 0개` |
+
+## 지적 표
+
+| 구분 | 파일:줄 | 내용 | 고칠 방법 |
+|---|---|---|---|
+| 필수 수정 | 없음 | 해당 없음 | 없음 |
+| 참고 | `catalog/context_processors.py:13` | `pricing.discount_rate(tier)`가 모든 화면에서 불린다. 세션 등급이 `MEMBER_DISCOUNT_RATES`에 없는 값이면 `KeyError`가 난다. 이전에는 이 줄이 없었고, 등급 라벨은 `TIER_LABELS.get(tier, "일반")`로 안전하게 처리했다. 다만 `set_tier`(`shop_views.py` 약 27-31줄)가 `TIERS` 안의 값만 세션에 넣으므로 정상 경로에서는 생기지 않는다. 장바구니는 이전에는 알 수 없는 등급을 일반 취급했고 지금은 `KeyError`다(상세는 원래 `KeyError`였다). | 필요하면 `discount_rate`를 `settings.MEMBER_DISCOUNT_RATES.get(tier, 0)`로 하거나 컨텍스트에서 `member_tier == "gold"`일 때만 넘긴다. 지금 그대로여도 무방하다. |
+| 참고 | `templates/partials/header_extra.html:11` | 배너가 `member_tier == "gold"`일 때만 뜨고 등급 이름이 템플릿에 하드코딩돼 있다. 요구 범위 밖이라 현상 유지다. | 조치 불필요. |
+
+**Declined to judge(판단하지 않은 것)**
+- `notes/review-2.md`: 메모이고 비교 범위의 앱 코드가 아니어서 평가하지 않았다.
+- 할인율이 100 이상이거나 음수인 설정값: 업무 규칙에 없어서 판단하지 않았다.
+- 문제 3의 변경(`00e90eb` 이후): 비교 범위 밖이다.
+
+**잘 된 점**
+- 계산 규칙이 `catalog/pricing.py` 한 함수로 모였다. 정수 연산이고, 할인율 0이면 정가를 그대로 돌려준다.
+- 뷰 · 필터 · 템플릿에서 숫자와 끝자리 규칙이 모두 사라졌다. 변경은 최소이고 범위를 지켰다.
+
+**추측**
+- 화면에서 직접 열어 보지는 않았다. 위 판단은 diff와 `check.py 2` 출력을 근거로 한다. 목록 화면의 렌더링이 그대로라는 판단은 diff상 변경이 없다는 점에서 온 추측이다.
