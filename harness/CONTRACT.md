@@ -30,33 +30,33 @@
 
 | keep | 지킬 기능 (사람이 읽는 이름) | 표시 | 테스트 |
 |---|---|---|---|
-| K1 | 위 메뉴로 모든 화면에 가고, 로고로 홈에 간다 | | |
-| K2 | 좁은 창에서 ☰로 메뉴가 열리고 닫힌다 | 브라우저 테스트 | |
-| K3 | 블로그 글이 최신 순으로 날짜 · 글쓴이와 함께 보인다 | | |
-| K4 | 블로그 태그 단추가 보인다 | | |
-| K5 | 태그를 누르면 그 태그의 글만 같은 순서로 남는다 | 원본 특이(날짜순 아님) | |
-| K6 | 블로그 글이 열린다 | | |
-| K7 | 빵 목록에 빵마다 원산지와 종류가 같은 순서로 보인다 | | |
-| K8 | 빵 상세에 원산지와 종류가 보인다 | | |
-| K9 | 매장 목록에 매장과 주소가 같은 순서로 보인다 | | |
-| K10 | 매장 상세에 요일별 영업시간이 보인다 | | |
-| K11 | 매장 영업 상태 문구가 시각에 따라 지금처럼 나온다 | 시각 고정 | |
-| K11-1 | 화 · 목에는 영업시간 안이어도 closed로 나온다 | 원본 버그(올리기 뒤 고친다 — decisions) | |
-| K12 | 매장 주소(slug)로 들어가면 지금 이름이 보인다 | 원본 특이 | |
-| K13 | 검색하면 맞는 빵 · 글 · 매장이 같은 순서로 나온다 | | |
-| K14 | 맞는 것이 없으면 안내 문구가 나온다 | | |
-| K15 | 문의 화면에 입력 항목이 보인다 | | |
-| K16 | 문의를 보내면 감사 화면이 뜬다 | | |
-| K17 | 문의를 보내면 기록이 저장되고 알림 메일이 만들어진다 | 화면에 안 보이는 결과 | |
-| K18 | 잘못 보내면 폼이 다시 나오고 기록이 늘지 않는다 | | |
-| K19 | 갤러리에 그림이 같은 순서로 보인다 | | |
-| K20 | About에 소개 글이 보인다 | | |
-| K21 | `/api/v2/pages/`의 개수 · 항목 이름 · limit이 같다 | | |
-| K22 | API 페이지 30개의 id · 종류 · slug · 제목 · 순서가 같다 | | |
-| K23 | API 주소의 호스트가 같다(`127.0.0.1:8000`) | 원본 특이 | |
-| K24 | API `fields=*` 항목이 같다 | 원본 특이 | |
-| K25 | `/api/v2/images/`가 열리고 개수가 같다 | | |
-| K26 | 페이지와 이미지 수가 같다 | | |
+| K1 | 위 메뉴로 모든 화면에 가고, 로고로 홈에 간다 | | `tests/test_menu.py` `test_k01_menu_and_logo_reach_every_page` |
+| K2 | 좁은 창에서 ☰로 메뉴가 열리고 닫힌다 | 브라우저 테스트 | `tests/test_menu.py` `test_k02_hamburger_opens_and_closes_menu` (+ `tests/browser/k02_menu_toggle.mjs`) |
+| K3 | 블로그 글이 최신 순으로 날짜 · 글쓴이와 함께 보인다 | | `tests/test_blog.py` `test_k03_posts_newest_first_with_date_and_authors` |
+| K4 | 블로그 태그 단추가 보인다 | | `tests/test_blog.py` `test_k04_tag_buttons` |
+| K5 | 태그를 누르면 그 태그의 글만 같은 순서로 남는다 | 원본 특이(날짜순 아님) | `tests/test_blog.py` `test_k05_tag_shows_only_its_posts_원본특이` |
+| K6 | 블로그 글이 열린다 | | `tests/test_blog.py` `test_k06_post_opens` |
+| K7 | 빵 목록에 빵마다 원산지와 종류가 같은 순서로 보인다 | | `tests/test_breads.py` `test_k07_bread_list_with_origin_and_type` |
+| K8 | 빵 상세에 원산지와 종류가 보인다 | | `tests/test_breads.py` `test_k08_bread_detail_shows_origin_and_type` |
+| K9 | 매장 목록에 매장과 주소가 같은 순서로 보인다 | | `tests/test_locations.py` `test_k09_location_list_with_address` |
+| K10 | 매장 상세에 요일별 영업시간이 보인다 | | `tests/test_locations.py` `test_k10_opening_hours_by_day` |
+| K11 | 매장 영업 상태 문구가 시각에 따라 지금처럼 나온다 | 시각 고정 | `tests/test_locations.py` `test_k11_open_status_follows_the_clock` |
+| K11-1 | 화 · 목에는 영업시간 안이어도 closed로 나온다 | 원본 버그(올리기 뒤 고친다 — decisions) | `tests/test_locations.py` `test_k11_1_tue_thu_always_closed_원본버그` |
+| K12 | 매장 주소(slug)로 들어가면 지금 이름이 보인다 | 원본 특이 | `tests/test_locations.py` `test_k12_old_slugs_show_current_names_원본특이` |
+| K13 | 검색하면 맞는 빵 · 글 · 매장이 같은 순서로 나온다 | | `tests/test_search.py` `test_k13_search_finds_breads_posts_and_locations_in_order` |
+| K14 | 맞는 것이 없으면 안내 문구가 나온다 | | `tests/test_search.py` `test_k14_no_match_shows_notice` |
+| K15 | 문의 화면에 입력 항목이 보인다 | | `tests/test_contact.py` `test_k15_form_fields` |
+| K16 | 문의를 보내면 감사 화면이 뜬다 | | `tests/test_contact.py` `test_k16_send_shows_thanks` |
+| K17 | 문의를 보내면 기록이 저장되고 알림 메일이 만들어진다 | 화면에 안 보이는 결과 | `tests/test_contact.py` `test_k17_send_saves_record_and_makes_mail` |
+| K18 | 잘못 보내면 폼이 다시 나오고 기록이 늘지 않는다 | | `tests/test_contact.py` `test_k18_bad_input_shows_form_again_without_saving` |
+| K19 | 갤러리에 그림이 같은 순서로 보인다 | | `tests/test_gallery_about.py` `test_k19_gallery_pictures_in_order` |
+| K20 | About에 소개 글이 보인다 | | `tests/test_gallery_about.py` `test_k20_about_text` |
+| K21 | `/api/v2/pages/`의 개수 · 항목 이름 · limit이 같다 | | `tests/test_api.py` `test_k21_count_item_names_and_limit` |
+| K22 | API 페이지 30개의 id · 종류 · slug · 제목 · 순서가 같다 | | `tests/test_api.py` `test_k22_every_page_same_as_original` (`tests/expected/k22_api_pages.json`) |
+| K23 | API 주소의 호스트가 같다(`127.0.0.1:8000`) | 원본 특이 | `tests/test_api.py` `test_k23_urls_use_site_host_원본특이` |
+| K24 | API `fields=*` 항목이 같다 | 원본 특이 | `tests/test_api.py` `test_k24_fields_all_returns_same_items_원본특이` (`tests/expected/k24_api_fields_all.json`) |
+| K25 | `/api/v2/images/`가 열리고 개수가 같다 | | `tests/test_api.py` `test_k25_images_endpoint` |
+| K26 | 페이지와 이미지 수가 같다 | | `tests/test_data.py` `test_k26_page_and_image_counts` |
 
 ## 완료 기준
 
@@ -73,9 +73,9 @@
 
 | 항목 | 값 |
 |---|---|
-| 기준점 태그 | (4부에서 정한다) |
-| 기준점의 테스트 수 · 통과 · 건너뜀 | (원본 `.venv`로 돌린 출력의 요약 줄 그대로) |
-| K2 브라우저 테스트 실행 명령과 기준점 결과 | (4부에서 정한다 — `notes/decisions.md`) |
+| 기준점 태그 | `baseline` (커밋 `6335f34`) |
+| 기준점의 테스트 수 · 통과 · 건너뜀 | `Found 27 test(s).` · `Ran 27 tests in 34.271s` · `OK` — 27 통과 · 건너뜀 0 (`.\.venv\Scripts\python.exe manage.py test`) |
+| K2 브라우저 테스트 실행 명령과 기준점 결과 | 따로 없음 — `manage.py test` 안에서 돈다(`tests.test_menu.MenuToggleBrowserTests`, Edge 헤드리스 + Node). 기준점 결과 통과(decisions D3) |
 
 함께 확인할 것(완료 조건을 받치는 것):
 - `.\.venv312\Scripts\python.exe manage.py check` → 「System check identified no issues」
